@@ -1,0 +1,31 @@
+{
+  "name": "Spring Boot 3.5 & Angular 19",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "17",
+      "installMaven": "true"
+    },
+    "ghcr.io/devcontainers/features/node:2": {
+      "version": "20"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vmware.vscode-boot-dev-pack",
+        "angular.ng-template"
+      ]
+    }
+  },
+  "forwardPorts":[10001, 4200],
+  "portsAttributes": {
+    "10001": { "label": "Spring Boot API" },
+    "4200": { "label": "Angular UI" }
+  },
+  "postCreateCommand": {
+    "existing-task": "your-existing-command",
+    "install-httpie": "sudo apt-get update && sudo apt-get install -y httpie"
+  }
+}
